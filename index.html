@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Margem de Contribuição</title>
+
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        form{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 250px;
+        }
+
+        input{
+            padding: 10px;
+        }
+
+        span{
+            font-size: 22px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <form id="Calculadora">
+        <label for="Faturamento">Faturado</label>
+        <input type="number" id="faturamento" placeholder="Faturamento" step="0.01">
+        <label for="Liquido">Liquido</label>
+        <input type="number" id="liquido" placeholder="Líquido recebido" step="0.01">
+        <label for="Custo">Custo </label>
+        <input type="number" id="custo" placeholder="Custo do produto" step="0.01">
+
+        <span id="resultado">0%</span>
+    </form>
+
+    <script>
+        const faturamento = document.getElementById("faturamento");
+        const liquido = document.getElementById("liquido");
+        const custo = document.getElementById("custo");
+        const resultado = document.getElementById("resultado");
+
+        function calcularMargem() {
+
+            const valorFaturamento = Number(faturamento.value);
+            const valorLiquido = Number(liquido.value);
+            const valorCusto = Number(custo.value);
+
+            if(valorFaturamento <= 0){
+                resultado.innerHTML = "0%";
+                return;
+            }
+
+            // imposto de 10%
+            const imposto = valorFaturamento * 0.10;
+
+            // lucro de contribuição
+            const contribuicao = valorLiquido - imposto - valorCusto;
+
+            // margem %
+            const margem = (contribuicao / valorFaturamento) * 100;
+
+            resultado.innerHTML = margem.toFixed(2) + "%";
+        }
+
+        faturamento.addEventListener("input", calcularMargem);
+        liquido.addEventListener("input", calcularMargem);
+        custo.addEventListener("input", calcularMargem);
+    </script>
+
+</body>
+</html>
